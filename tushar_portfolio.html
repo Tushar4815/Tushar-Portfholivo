@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tushar Gawade — Data Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+:root[data-theme="dark"]{
+  --bg:#080c14;--bg2:#0d1424;--bg3:#111c30;
+  --glass:rgba(255,255,255,0.04);--glass-border:rgba(255,255,255,0.08);
+  --text:#e8edf5;--text2:#8a97b0;--text3:#556070;
+  --accent:#4f9cf9;--accent2:#7c5df9;--accent3:#f95f62;
+  --card:#0d1828;--card-hover:#111f35;
+  --shadow:rgba(0,0,0,0.5);
+}
+:root[data-theme="light"]{
+  --bg:#f0f4fa;--bg2:#e6edf8;--bg3:#dde6f5;
+  --glass:rgba(255,255,255,0.6);--glass-border:rgba(255,255,255,0.8);
+  --text:#0d1828;--text2:#3a4a60;--text3:#8090a8;
+  --accent:#2563eb;--accent2:#7c3aed;--accent3:#e11d48;
+  --card:#fff;--card-hover:#f5f9ff;
+  --shadow:rgba(0,0,0,0.12);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);color:var(--text);
+  min-height:100vh;overflow-x:hidden;
+  transition:background .4s,color .4s;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 5%;
+  background:rgba(8,12,20,0.7);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--glass-border);
+  transition:all .4s;
+}
+[data-theme="light"] nav{background:rgba(240,244,250,0.8);}
+.nav-logo{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  color:var(--text2);text-decoration:none;font-size:.9rem;font-weight:500;
+  position:relative;transition:color .3s;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;
+  background:var(--accent);transition:width .3s;
+}
+.nav-links a:hover{color:var(--text);}
+.nav-links a:hover::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.theme-toggle{
+  background:var(--glass);border:1px solid var(--glass-border);
+  color:var(--text);width:40px;height:40px;border-radius:50%;
+  cursor:pointer;font-size:.95rem;transition:all .3s;
+  display:flex;align-items:center;justify-content:center;
+}
+.theme-toggle:hover{background:var(--accent);border-color:var(--accent);}
+.resume-btn{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border:none;padding:.5rem 1.2rem;border-radius:50px;
+  font-size:.85rem;font-weight:600;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:transform .3s,box-shadow .3s;
+  text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;
+}
+.resume-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(79,156,249,0.35);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text);transition:all .3s;border-radius:2px;}
+
+/* HERO */
+#hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:8rem 5% 4rem;position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 40%, rgba(79,156,249,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 20% 70%, rgba(124,93,249,0.1) 0%, transparent 70%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--glass-border) 1px,transparent 1px),
+    linear-gradient(90deg,var(--glass-border) 1px,transparent 1px);
+  background-size:60px 60px;opacity:.3;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;max-width:1100px;
+  width:100%;position:relative;z-index:1;
+}
+.hero-text{}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--glass);border:1px solid var(--glass-border);
+  padding:.4rem 1rem;border-radius:50px;font-size:.8rem;
+  color:var(--accent);margin-bottom:1.5rem;
+  animation:fadeInUp .8s ease both;
+}
+.badge-dot{width:8px;height:8px;background:var(--accent);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.4);opacity:.6;}}
+h1.hero-name{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.5rem,5vw,4rem);
+  line-height:1.05;margin-bottom:.5rem;
+  animation:fadeInUp .8s .1s ease both;
+}
+.hero-name span{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-title{
+  font-size:clamp(1rem,2vw,1.3rem);color:var(--text2);
+  margin-bottom:1rem;font-weight:300;
+  animation:fadeInUp .8s .2s ease both;
+}
+.hero-tagline{
+  font-size:1rem;color:var(--accent2);font-style:italic;
+  margin-bottom:2rem;animation:fadeInUp .8s .3s ease both;
+}
+.typed-text{border-right:2px solid var(--accent);padding-right:2px;animation:blink 1s infinite;}
+@keyframes blink{0%,100%{border-color:var(--accent);}50%{border-color:transparent;}}
+.hero-cta{
+  display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:2.5rem;
+  animation:fadeInUp .8s .4s ease both;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border:none;padding:.75rem 1.8rem;border-radius:50px;
+  font-size:.95rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:transform .3s,box-shadow .3s;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(79,156,249,0.4);}
+.btn-ghost{
+  background:transparent;border:1px solid var(--glass-border);
+  color:var(--text);padding:.75rem 1.8rem;border-radius:50px;
+  font-size:.95rem;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:all .3s;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;
+}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+.hero-socials{
+  display:flex;gap:1rem;animation:fadeInUp .8s .5s ease both;
+}
+.social-icon{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--glass);border:1px solid var(--glass-border);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text2);text-decoration:none;font-size:1rem;
+  transition:all .3s;
+}
+.social-icon:hover{background:var(--accent);border-color:var(--accent);color:#fff;transform:translateY(-3px);}
+
+/* PROFILE IMAGE */
+.hero-image{
+  display:flex;justify-content:center;align-items:center;
+  animation:fadeInRight .9s .3s ease both;
+}
+.profile-wrap{position:relative;width:320px;height:320px;}
+.profile-ring{
+  position:absolute;inset:-12px;border-radius:50%;
+  background:conic-gradient(var(--accent),var(--accent2),var(--accent3),var(--accent));
+  animation:spin 6s linear infinite;
+}
+.profile-ring-inner{
+  position:absolute;inset:2px;border-radius:50%;
+  background:var(--bg);
+}
+.profile-img{
+  position:absolute;inset:12px;border-radius:50%;
+  width:calc(100% - 24px);height:calc(100% - 24px);
+  object-fit:cover;background:linear-gradient(135deg,var(--accent)20%,var(--accent2)80%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:5rem;overflow:hidden;
+  box-shadow:0 0 40px rgba(79,156,249,0.3);
+  transition:transform .4s;
+}
+.profile-img:hover{transform:scale(1.04);}
+.profile-img img{width:100%;height:100%;object-fit:cover;border-radius:50%;}
+.profile-initials{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:4rem;
+  color:#fff;letter-spacing:2px;text-align:center;line-height:1;
+}
+.hero-stats{
+  position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);
+  background:var(--card);border:1px solid var(--glass-border);
+  border-radius:16px;padding:.8rem 1.5rem;
+  display:flex;gap:2rem;white-space:nowrap;
+  backdrop-filter:blur(10px);box-shadow:0 8px 30px var(--shadow);
+}
+.stat{text-align:center;}
+.stat-num{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--accent);}
+.stat-label{font-size:.7rem;color:var(--text3);}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeInRight{from{opacity:0;transform:translateX(40px);}to{opacity:1;transform:translateX(0);}}
+
+/* SECTIONS */
+section{padding:6rem 5%;}
+.section-inner{max-width:1100px;margin:0 auto;}
+.section-header{text-align:center;margin-bottom:4rem;}
+.section-tag{
+  font-size:.8rem;font-weight:600;color:var(--accent);
+  text-transform:uppercase;letter-spacing:3px;display:block;margin-bottom:.75rem;
+}
+.section-title{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2rem,4vw,2.8rem);
+  margin-bottom:1rem;
+}
+.section-title span{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.section-line{
+  width:60px;height:4px;margin:0 auto;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border-radius:2px;
+}
+
+/* ABOUT */
+#about{background:var(--bg2);}
+.about-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:5rem;align-items:center;}
+.about-visual{
+  background:linear-gradient(135deg,var(--bg3),var(--card));
+  border:1px solid var(--glass-border);border-radius:24px;
+  padding:2.5rem;text-align:center;position:relative;overflow:hidden;
+}
+.about-visual::before{
+  content:'';position:absolute;top:-50%;right:-50%;width:100%;height:100%;
+  background:radial-gradient(circle,rgba(79,156,249,0.1) 0%,transparent 70%);
+}
+.about-icon{font-size:4rem;margin-bottom:1rem;}
+.about-title-vis{font-family:'Syne',sans-serif;font-weight:700;font-size:1.4rem;margin-bottom:.5rem;}
+.about-subtitle-vis{color:var(--text2);font-size:.9rem;}
+.about-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem;justify-content:center;}
+.chip{
+  background:var(--glass);border:1px solid var(--glass-border);
+  padding:.3rem .8rem;border-radius:50px;font-size:.8rem;
+  color:var(--accent);transition:all .3s;
+}
+.chip:hover{background:var(--accent);color:#fff;}
+.about-text h3{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:700;margin-bottom:1rem;}
+.about-text p{color:var(--text2);line-height:1.8;margin-bottom:1.2rem;}
+.about-info{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;}
+.info-item{background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:1rem;}
+.info-label{font-size:.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:.3rem;}
+.info-value{font-weight:600;font-size:.9rem;}
+
+/* SKILLS */
+#skills{}
+.skills-filter{
+  display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem;
+}
+.filter-btn{
+  background:var(--glass);border:1px solid var(--glass-border);
+  color:var(--text2);padding:.5rem 1.2rem;border-radius:50px;
+  font-size:.85rem;cursor:pointer;transition:all .3s;
+  font-family:'DM Sans',sans-serif;
+}
+.filter-btn.active,.filter-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff;}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:1.2rem;}
+.skill-card{
+  background:var(--card);border:1px solid var(--glass-border);
+  border-radius:16px;padding:1.5rem 1rem;text-align:center;
+  transition:all .35s;cursor:default;position:relative;overflow:hidden;
+}
+.skill-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  opacity:0;transition:opacity .3s;
+}
+.skill-card:hover{transform:translateY(-6px);box-shadow:0 16px 40px var(--shadow);border-color:var(--accent);}
+.skill-card:hover::before{opacity:.07;}
+.skill-icon{font-size:2.2rem;margin-bottom:.75rem;position:relative;z-index:1;}
+.skill-name{font-size:.85rem;font-weight:600;position:relative;z-index:1;}
+.skill-category{font-size:.7rem;color:var(--text3);margin-top:.2rem;position:relative;z-index:1;}
+
+/* PROJECTS */
+#projects{background:var(--bg2);}
+.proj-filter{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;margin-bottom:3rem;}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:2rem;}
+.project-card{
+  background:var(--card);border:1px solid var(--glass-border);
+  border-radius:20px;overflow:hidden;
+  transition:all .35s;position:relative;
+}
+.project-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px var(--shadow);border-color:var(--accent);}
+.project-thumb{
+  height:200px;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.project-thumb-inner{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
+  font-size:5rem;position:relative;
+}
+.p1 .project-thumb{background:linear-gradient(135deg,#1a2a4a,#0d1f3c);}
+.p2 .project-thumb{background:linear-gradient(135deg,#1a2a35,#0d2020);}
+.p3 .project-thumb{background:linear-gradient(135deg,#2a1a35,#1f0d3c);}
+.project-overlay{
+  position:absolute;inset:0;background:rgba(0,0,0,0.5);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;transition:opacity .3s;
+}
+.project-card:hover .project-overlay{opacity:1;}
+.project-badge{
+  position:absolute;top:1rem;right:1rem;
+  background:rgba(255,255,255,0.1);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.15);
+  padding:.3rem .75rem;border-radius:50px;font-size:.75rem;color:#fff;
+}
+.project-body{padding:1.5rem;}
+.project-tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.75rem;}
+.p-tag{
+  font-size:.7rem;padding:.2rem .6rem;border-radius:50px;
+  background:var(--glass);border:1px solid var(--glass-border);color:var(--accent);
+}
+.project-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.2rem;margin-bottom:.5rem;}
+.project-desc{color:var(--text2);font-size:.9rem;line-height:1.7;margin-bottom:1.5rem;}
+.project-links{display:flex;gap:.75rem;}
+.proj-btn{
+  flex:1;padding:.6rem;border-radius:10px;
+  font-size:.85rem;font-weight:600;cursor:pointer;
+  font-family:'DM Sans',sans-serif;transition:all .3s;
+  text-decoration:none;display:flex;align-items:center;justify-content:center;gap:.4rem;
+  border:none;
+}
+.proj-btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;}
+.proj-btn.primary:hover{box-shadow:0 8px 25px rgba(79,156,249,0.4);transform:translateY(-2px);}
+.proj-btn.ghost{background:var(--glass);border:1px solid var(--glass-border);color:var(--text);}
+.proj-btn.ghost:hover{border-color:var(--accent);color:var(--accent);}
+
+/* CONTACT */
+#contact{}
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:4rem;align-items:start;}
+.contact-info h3{font-family:'Syne',sans-serif;font-weight:700;font-size:1.5rem;margin-bottom:1rem;}
+.contact-info p{color:var(--text2);line-height:1.8;margin-bottom:2rem;}
+.contact-items{display:flex;flex-direction:column;gap:1rem;}
+.contact-item{
+  display:flex;align-items:center;gap:1rem;
+  background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:14px;padding:1rem 1.2rem;transition:all .3s;
+}
+.contact-item:hover{border-color:var(--accent);transform:translateX(6px);}
+.ci-icon{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:1rem;flex-shrink:0;
+}
+.ci-label{font-size:.75rem;color:var(--text3);}
+.ci-value{font-weight:600;font-size:.9rem;}
+.contact-form{
+  background:var(--card);border:1px solid var(--glass-border);
+  border-radius:24px;padding:2.5rem;
+}
+.form-group{margin-bottom:1.5rem;}
+.form-group label{display:block;font-size:.85rem;font-weight:600;margin-bottom:.5rem;color:var(--text2);}
+.form-group input,.form-group textarea{
+  width:100%;background:var(--bg2);border:1px solid var(--glass-border);
+  color:var(--text);padding:.9rem 1.2rem;border-radius:12px;
+  font-family:'DM Sans',sans-serif;font-size:.95rem;
+  transition:border-color .3s,box-shadow .3s;outline:none;
+}
+.form-group input:focus,.form-group textarea:focus{
+  border-color:var(--accent);box-shadow:0 0 0 3px rgba(79,156,249,0.15);
+}
+.form-group textarea{resize:vertical;min-height:130px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.submit-btn{
+  width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border:none;padding:1rem;border-radius:12px;
+  font-size:1rem;font-weight:700;cursor:pointer;font-family:'DM Sans',sans-serif;
+  transition:all .3s;display:flex;align-items:center;justify-content:center;gap:.5rem;
+}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(79,156,249,0.4);}
+
+/* FOOTER */
+footer{
+  background:var(--bg2);border-top:1px solid var(--glass-border);
+  padding:2.5rem 5%;
+}
+.footer-inner{
+  max-width:1100px;margin:0 auto;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.footer-copy{color:var(--text3);font-size:.9rem;}
+.footer-copy span{color:var(--accent);}
+.footer-socials{display:flex;gap:.75rem;}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:all .7s ease;}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(30px);transition:all .7s ease;}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+
+/* MOBILE NAV */
+.mobile-menu{
+  display:none;position:fixed;inset:0;background:var(--bg);z-index:999;
+  flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{
+  font-family:'Syne',sans-serif;font-weight:700;font-size:1.8rem;
+  color:var(--text);text-decoration:none;transition:color .3s;
+}
+.mobile-menu a:hover{color:var(--accent);}
+.mobile-close{
+  position:absolute;top:1.5rem;right:1.5rem;
+  background:none;border:none;color:var(--text);font-size:1.8rem;cursor:pointer;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .nav-links,.resume-btn.desktop{display:none;}
+  .hamburger{display:flex;}
+  .hero-inner{grid-template-columns:1fr;text-align:center;gap:3rem;}
+  .hero-image{order:-1;}
+  .hero-cta{justify-content:center;}
+  .hero-socials{justify-content:center;}
+  .profile-wrap{width:240px;height:240px;}
+  .about-grid{grid-template-columns:1fr;}
+  .about-info{grid-template-columns:1fr;}
+  .contact-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-inner{flex-direction:column;text-align:center;}
+  .projects-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">TG.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme"><i class="fas fa-sun"></i></button>
+    <a href="#" class="resume-btn desktop" onclick="alert('Place your resume PDF link here!')"><i class="fas fa-download"></i> Resume</a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" id="mobileClose"><i class="fas fa-times"></i></button>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Available for opportunities
+      </div>
+      <h1 class="hero-name">Tushar<br><span>Gawade</span></h1>
+      <p class="hero-title"><span id="typed" class="typed-text"></span></p>
+      <p class="hero-tagline">"Transforming data into actionable insights"</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn-primary"><i class="fas fa-rocket"></i> View Projects</a>
+        <a href="#contact" class="btn-ghost"><i class="fas fa-envelope"></i> Hire Me</a>
+      </div>
+      <div class="hero-socials">
+        <a href="https://linkedin.com" target="_blank" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="https://github.com/Tushar4815" target="_blank" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="mailto:gawadet1110@gmail.com" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="tel:+918180934815" class="social-icon" title="Phone"><i class="fas fa-phone"></i></a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="profile-wrap">
+        <div class="profile-ring"></div>
+        <div class="profile-ring-inner"></div>
+        <div class="profile-img" id="profileImg">
+          <!-- 
+            TO ADD YOUR PHOTO:
+            1. Place your image in the same folder as this HTML file
+            2. Rename it to "profile.jpg"
+            3. Uncomment the line below:
+            <img src="profile.jpg" alt="Tushar Gawade Profile Image"/>
+          -->
+          <div class="profile-initials">TG</div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Projects</div></div>
+          <div class="stat"><div class="stat-num">500K+</div><div class="stat-label">Records Analyzed</div></div>
+          <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Tools</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Who I Am</span>
+      <h2 class="section-title">About <span>Me</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-visual reveal-left">
+        <div class="about-icon">📊</div>
+        <div class="about-title-vis">Data Analyst</div>
+        <div class="about-subtitle-vis">Nashik, Maharashtra, India</div>
+        <div class="about-chips">
+          <span class="chip">Power BI</span><span class="chip">SQL</span>
+          <span class="chip">Python</span><span class="chip">Excel</span>
+          <span class="chip">Analytics</span><span class="chip">Dashboards</span>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <h3>Passionate about turning raw data into powerful stories</h3>
+        <p>I'm a Data Analyst with expertise in transforming complex datasets into clear, actionable insights. My analytical journey spans across Power BI dashboard development, SQL database management, Python-based data analysis, and advanced Excel modeling.</p>
+        <p>I specialize in data visualization, building interactive dashboards, customer segmentation, and workforce analytics. Whether it's analyzing 500,000+ transactions or uncovering workforce attrition trends, I bring precision and clarity to every dataset.</p>
+        <div class="about-info">
+          <div class="info-item">
+            <div class="info-label">Email</div>
+            <div class="info-value">gawadet1110@gmail.com</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Phone</div>
+            <div class="info-value">+91 8180934815</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Location</div>
+            <div class="info-value">Nashik, Maharashtra</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Status</div>
+            <div class="info-value" style="color:var(--accent)">Open to Work ✓</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Expertise</span>
+      <h2 class="section-title">Skills & <span>Tools</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="skills-filter reveal">
+      <button class="filter-btn active" onclick="filterSkills('all',this)">All</button>
+      <button class="filter-btn" onclick="filterSkills('programming',this)">Programming</button>
+      <button class="filter-btn" onclick="filterSkills('analysis',this)">Data Analysis</button>
+      <button class="filter-btn" onclick="filterSkills('tools',this)">Tools</button>
+      <button class="filter-btn" onclick="filterSkills('soft',this)">Soft Skills</button>
+      <button class="filter-btn" onclick="filterSkills('languages',this)">Languages</button>
+    </div>
+    <div class="skills-grid" id="skillsGrid">
+      <!-- Programming -->
+      <div class="skill-card" data-cat="programming"><div class="skill-icon">🐍</div><div class="skill-name">Python</div><div class="skill-category">Programming</div></div>
+      <div class="skill-card" data-cat="programming"><div class="skill-icon">🗄️</div><div class="skill-name">SQL</div><div class="skill-category">Programming</div></div>
+      <div class="skill-card" data-cat="programming"><div class="skill-icon">☕</div><div class="skill-name">Java</div><div class="skill-category">Programming</div></div>
+      <div class="skill-card" data-cat="programming"><div class="skill-icon">💻</div><div class="skill-name">C</div><div class="skill-category">Programming</div></div>
+      <div class="skill-card" data-cat="programming"><div class="skill-icon">⚙️</div><div class="skill-name">C++</div><div class="skill-category">Programming</div></div>
+      <div class="skill-card" data-cat="programming"><div class="skill-icon">🌐</div><div class="skill-name">HTML</div><div class="skill-category">Programming</div></div>
+      <div class="skill-card" data-cat="programming"><div class="skill-icon">🎨</div><div class="skill-name">CSS</div><div class="skill-category">Programming</div></div>
+      <!-- Analysis -->
+      <div class="skill-card" data-cat="analysis"><div class="skill-icon">📊</div><div class="skill-name">Pandas</div><div class="skill-category">Data Analysis</div></div>
+      <div class="skill-card" data-cat="analysis"><div class="skill-icon">🔢</div><div class="skill-name">NumPy</div><div class="skill-category">Data Analysis</div></div>
+      <div class="skill-card" data-cat="analysis"><div class="skill-icon">🧹</div><div class="skill-name">Data Cleaning</div><div class="skill-category">Data Analysis</div></div>
+      <div class="skill-card" data-cat="analysis"><div class="skill-icon">📈</div><div class="skill-name">Data Viz</div><div class="skill-category">Data Analysis</div></div>
+      <div class="skill-card" data-cat="analysis"><div class="skill-icon">🔮</div><div class="skill-name">Predictive</div><div class="skill-category">Data Analysis</div></div>
+      <div class="skill-card" data-cat="analysis"><div class="skill-icon">📉</div><div class="skill-name">Descriptive</div><div class="skill-category">Data Analysis</div></div>
+      <!-- Tools -->
+      <div class="skill-card" data-cat="tools"><div class="skill-icon">📊</div><div class="skill-name">Power BI</div><div class="skill-category">Tools</div></div>
+      <div class="skill-card" data-cat="tools"><div class="skill-icon">📑</div><div class="skill-name">MS Excel</div><div class="skill-category">Tools</div></div>
+      <div class="skill-card" data-cat="tools"><div class="skill-icon">🧑‍💻</div><div class="skill-name">VS Code</div><div class="skill-category">Tools</div></div>
+      <div class="skill-card" data-cat="tools"><div class="skill-icon">🌍</div><div class="skill-name">Google Analytics</div><div class="skill-category">Tools</div></div>
+      <div class="skill-card" data-cat="tools"><div class="skill-icon">📽️</div><div class="skill-name">Google Slides</div><div class="skill-category">Tools</div></div>
+      <div class="skill-card" data-cat="tools"><div class="skill-icon">📅</div><div class="skill-name">Forecasting</div><div class="skill-category">Tools</div></div>
+      <!-- Soft Skills -->
+      <div class="skill-card" data-cat="soft"><div class="skill-icon">🧠</div><div class="skill-name">Problem Solving</div><div class="skill-category">Soft Skills</div></div>
+      <div class="skill-card" data-cat="soft"><div class="skill-icon">🗣️</div><div class="skill-name">Communication</div><div class="skill-category">Soft Skills</div></div>
+      <div class="skill-card" data-cat="soft"><div class="skill-icon">🤝</div><div class="skill-name">Collaboration</div><div class="skill-category">Soft Skills</div></div>
+      <div class="skill-card" data-cat="soft"><div class="skill-icon">👨‍💼</div><div class="skill-name">Leadership</div><div class="skill-category">Soft Skills</div></div>
+      <div class="skill-card" data-cat="soft"><div class="skill-icon">😊</div><div class="skill-name">Positive Attitude</div><div class="skill-category">Soft Skills</div></div>
+      <!-- Languages -->
+      <div class="skill-card" data-cat="languages"><div class="skill-icon">🇬🇧</div><div class="skill-name">English</div><div class="skill-category">Languages</div></div>
+      <div class="skill-card" data-cat="languages"><div class="skill-icon">🇮🇳</div><div class="skill-name">Marathi</div><div class="skill-category">Languages</div></div>
+      <div class="skill-card" data-cat="languages"><div class="skill-icon">🇮🇳</div><div class="skill-name">Hindi</div><div class="skill-category">Languages</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Portfolio</span>
+      <h2 class="section-title">Featured <span>Projects</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="proj-filter reveal">
+      <button class="filter-btn active" onclick="filterProj('all',this)">All</button>
+      <button class="filter-btn" onclick="filterProj('dashboard',this)">Dashboard</button>
+      <button class="filter-btn" onclick="filterProj('analytics',this)">Analytics</button>
+      <button class="filter-btn" onclick="filterProj('visualization',this)">Visualization</button>
+    </div>
+    <div class="projects-grid">
+      <!-- Project 1 -->
+      <div class="project-card p1 reveal" data-ptag="dashboard analytics visualization">
+        <div class="project-thumb">
+          <div class="project-thumb-inner">💳</div>
+          <div class="project-overlay">
+            <a href="https://github.com/Tushar4815/Credit-Card-Dashbosd" target="_blank" class="btn-primary"><i class="fas fa-external-link-alt"></i> View Project</a>
+          </div>
+          <div class="project-badge">Power BI</div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="p-tag">Dashboard</span>
+            <span class="p-tag">Analytics</span>
+            <span class="p-tag">Visualization</span>
+          </div>
+          <div class="project-title">Credit Card Dashboard</div>
+          <div class="project-desc">Analyzed 500,000+ transactions with revenue insights, customer segmentation, and spending behavior analysis for actionable financial intelligence.</div>
+          <div class="project-links">
+            <a href="https://github.com/Tushar4815/Credit-Card-Dashbosd" target="_blank" class="proj-btn primary"><i class="fab fa-github"></i> View Project</a>
+          </div>
+        </div>
+      </div>
+      <!-- Project 2 -->
+      <div class="project-card p2 reveal" data-ptag="dashboard analytics">
+        <div class="project-thumb">
+          <div class="project-thumb-inner">👥</div>
+          <div class="project-overlay">
+            <a href="https://github.com/Tushar4815/HR-Dashboard" target="_blank" class="btn-primary"><i class="fas fa-external-link-alt"></i> View Project</a>
+          </div>
+          <div class="project-badge">Power BI</div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="p-tag">Dashboard</span>
+            <span class="p-tag">Analytics</span>
+          </div>
+          <div class="project-title">HR Dashboard</div>
+          <div class="project-desc">Comprehensive workforce analytics covering attrition trends, employee performance insights, departmental analysis, and HR metrics visualization.</div>
+          <div class="project-links">
+            <a href="https://github.com/Tushar4815/HR-Dashboard" target="_blank" class="proj-btn primary"><i class="fab fa-github"></i> View Project</a>
+          </div>
+        </div>
+      </div>
+      <!-- Project 3 -->
+      <div class="project-card p3 reveal" data-ptag="dashboard analytics visualization">
+        <div class="project-thumb">
+          <div class="project-thumb-inner">🛒</div>
+          <div class="project-overlay">
+            <a href="https://github.com/Tushar4815/E-Commerce-Dashboard-1" target="_blank" class="btn-primary"><i class="fas fa-external-link-alt"></i> View Project</a>
+          </div>
+          <div class="project-badge">Power BI</div>
+        </div>
+        <div class="project-body">
+          <div class="project-tags">
+            <span class="p-tag">Dashboard</span>
+            <span class="p-tag">Visualization</span>
+          </div>
+          <div class="project-title">E-Commerce Dashboard</div>
+          <div class="project-desc">In-depth sales analysis tracking customer behavior, product performance, revenue trends, and conversion metrics for data-driven e-commerce decisions.</div>
+          <div class="project-links">
+            <a href="https://github.com/Tushar4815/E-Commerce-Dashboard-1" target="_blank" class="proj-btn primary"><i class="fab fa-github"></i> View Project</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <span class="section-tag">Get In Touch</span>
+      <h2 class="section-title">Contact <span>Me</span></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <h3>Let's work together</h3>
+        <p>Have a data challenge to solve? Looking for a skilled Data Analyst? Feel free to reach out — I'm always open to exciting opportunities and collaborations.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+            <div><div class="ci-label">Email</div><div class="ci-value">gawadet1110@gmail.com</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><i class="fas fa-phone"></i></div>
+            <div><div class="ci-label">Phone</div><div class="ci-value">+91 8180934815</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div><div class="ci-label">Location</div><div class="ci-value">Nashik, Maharashtra, India</div></div>
+          </div>
+          <div class="contact-item">
+            <a href="https://github.com/Tushar4815" target="_blank" style="text-decoration:none;color:inherit;display:contents;">
+            <div class="ci-icon"><i class="fab fa-github"></i></div>
+            <div><div class="ci-label">GitHub</div><div class="ci-value">github.com/Tushar4815</div></div>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal-right">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder="John Doe" id="cName"/>
+          </div>
+          <div class="form-group">
+            <label>Your Email</label>
+            <input type="email" placeholder="john@example.com" id="cEmail"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" placeholder="Job Opportunity / Collaboration" id="cSubject"/>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell me about your project or opportunity..." id="cMsg"></textarea>
+        </div>
+        <button class="submit-btn" onclick="sendMail()"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-copy">© 2026 <span>Tushar Gawade</span> · Built with ❤️ | Data Analyst</div>
+    <div class="footer-socials">
+      <a href="https://linkedin.com" target="_blank" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://github.com/Tushar4815" target="_blank" class="social-icon"><i class="fab fa-github"></i></a>
+      <a href="mailto:gawadet1110@gmail.com" class="social-icon"><i class="fas fa-envelope"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// THEME TOGGLE
+const html=document.documentElement,btn=document.getElementById('themeToggle');
+let dark=true;
+btn.addEventListener('click',()=>{
+  dark=!dark;
+  html.setAttribute('data-theme',dark?'dark':'light');
+  btn.innerHTML=dark?'<i class="fas fa-sun"></i>':'<i class="fas fa-moon"></i>';
+});
+
+// MOBILE MENU
+document.getElementById('hamburger').addEventListener('click',()=>document.getElementById('mobileMenu').classList.add('open'));
+document.getElementById('mobileClose').addEventListener('click',()=>document.getElementById('mobileMenu').classList.remove('open'));
+function closeMobile(){document.getElementById('mobileMenu').classList.remove('open');}
+
+// TYPING ANIMATION
+const phrases=['Data Analyst','Power BI Expert','SQL Developer','Python Enthusiast','Dashboard Creator'];
+let pi=0,ci=0,del=false;
+function type(){
+  const cur=phrases[pi];
+  const el=document.getElementById('typed');
+  if(!del){
+    el.textContent=cur.slice(0,ci+1);ci++;
+    if(ci===cur.length){del=true;setTimeout(type,1800);return;}
+  }else{
+    el.textContent=cur.slice(0,ci-1);ci--;
+    if(ci===0){del=false;pi=(pi+1)%phrases.length;}
+  }
+  setTimeout(type,del?60:100);
+}
+type();
+
+// SCROLL REVEAL
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:.15});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>obs.observe(el));
+
+// SKILL FILTER
+function filterSkills(cat,btn){
+  document.querySelectorAll('.skills-filter .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.skill-card').forEach(c=>{
+    if(cat==='all'||c.dataset.cat===cat){c.style.display='';} else{c.style.display='none';}
+  });
+}
+
+// PROJECT FILTER
+function filterProj(tag,btn){
+  document.querySelectorAll('.proj-filter .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.project-card').forEach(c=>{
+    const tags=c.dataset.ptag||'';
+    if(tag==='all'||tags.includes(tag)){c.style.display='';}else{c.style.display='none';}
+  });
+}
+
+// CONTACT MAILTO
+function sendMail(){
+  const n=document.getElementById('cName').value;
+  const e=document.getElementById('cEmail').value;
+  const s=document.getElementById('cSubject').value;
+  const m=document.getElementById('cMsg').value;
+  if(!n||!e||!m){alert('Please fill in all required fields.');return;}
+  window.location.href=`mailto:gawadet1110@gmail.com?subject=${encodeURIComponent(s||'Portfolio Contact')}&body=${encodeURIComponent(`Name: ${n}\nEmail: ${e}\n\n${m}`)}`;
+}
+
+// NAV ACTIVE ON SCROLL
+const sections=document.querySelectorAll('section[id]');
+window.addEventListener('scroll',()=>{
+  const y=window.scrollY+100;
+  sections.forEach(s=>{
+    const id=s.getAttribute('id');
+    const link=document.querySelector(`.nav-links a[href="#${id}"]`);
+    if(link){
+      if(s.offsetTop<=y&&s.offsetTop+s.offsetHeight>y){link.style.color='var(--accent)';}
+      else{link.style.color='';}
+    }
+  });
+});
+</script>
+</body>
+</html>
